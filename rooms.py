@@ -103,7 +103,7 @@ class Rooms:
             row_count = int(row_count)
 
             if row_count > 27:
-                row_count = 27
+                break
 
             row_contents = map[row_count]
 
@@ -115,7 +115,7 @@ class Rooms:
                 collum_count = int(collum_count)
 
                 if collum_count > 47:
-                    collum_count = 47
+                    break
 
                 cell = row_contents[collum_count]
 

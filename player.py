@@ -14,6 +14,7 @@ class Player:
         self.PLAYER_MOVEMENT_SPEED: int = 65
         self.DODGE_ROLL_MULTIPLIER: int = 5
         self.DODGE_ROLL_DURATION: int = 3
+        self.COLLISON_STEPS: int = 5
 
 
     def input_processing(self):
@@ -118,10 +119,11 @@ class Player:
         if wall_colide == "Wall" or str(wall_colide)[:5] == "Enemy":
 
             player_hitbox.x = previous_pos.x
-            for i in range(self.PLAYER_MOVEMENT_SPEED):
+            step_distance = self.PLAYER_MOVEMENT_SPEED / self.COLLISON_STEPS
+            for i in range(round(step_distance)):
                 
                 previous_pos.x = player_hitbox.x
-                player_hitbox.x += player_direction.x
+                player_hitbox.x += player_direction.x * step_distance * delta
 
                 wall_colide = Rooms().collision(player_hitbox, rooms_dict, room_coordinates, enemy_dict, player_is_enemy)
                 
@@ -140,10 +142,11 @@ class Player:
         if wall_colide == "Wall" or str(wall_colide)[:5] == "Enemy":
             
             player_hitbox.y = previous_pos.y
-            for i in range(self.PLAYER_MOVEMENT_SPEED):
+            step_distance = self.PLAYER_MOVEMENT_SPEED / self.COLLISON_STEPS
+            for i in range(round(step_distance)):
                 
                 previous_pos.y = player_hitbox.y
-                player_hitbox.y += player_direction.y
+                player_hitbox.y += player_direction.y * step_distance * delta
 
                 wall_colide = Rooms().collision(player_hitbox, rooms_dict, room_coordinates, enemy_dict, player_is_enemy)  
                              
